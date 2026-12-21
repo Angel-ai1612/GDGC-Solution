@@ -10,7 +10,8 @@ export interface HashResult {
     matchedLabel?: string;
 }
 
-// Simple pHash implementation using pixel averages (demo-safe, no native deps)
+// Average-hash heuristic: compare each pixel of an 8x8 grayscale image to
+// its mean intensity. This is not a DCT-based pHash; resizing/decoding uses sharp.
 async function generatePHash(imageBuffer: Buffer): Promise<string> {
     const { data } = await sharp(imageBuffer)
         .resize(8, 8, { fit: 'fill' })
